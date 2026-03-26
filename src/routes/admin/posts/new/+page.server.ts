@@ -1,0 +1,61 @@
+import { fail, redirect } from '@sveltejs/kit';
+import type { Actions } from './$types';
+import { slugify } from '$lib/utils/slugify';
+
+export const actions: Actions = {
+	create: async ({ request, locals: { supabase } }) => {
+		const formData = await request.formData();
+		const title = formData.get('title') as string;
+		const content = formData.get('content') as string;
+		const published = formData.get('published') === 'true';
+		const image = formData.get('image') as File;
+
+		if (!title) {
+			return fail(400, { error: 'Title is required' });
+		}
+
+		let image_url = null;
+
+		// Handle image upload if provided
+		if (image && image.size > 0) {
+			const fileExt = image.name.split('.').pop();
+			const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+			const filePath = `${fileName}`;
+
+			const { error: uploadError } = await supabase.storage
+				.from('project-media')
+				.upload(filePath, image);
+
+			if (uploadError) {
+				console.error('Upload Error:', uploadError);
+				return fail(500, { error: 'Failed to upload image to Supabase Storage' });
+			}
+
+			const { data: publicUrlData } = supabase.storage
+				.from('project-media')
+				.getPublicUrl(filePath);
+			
+			image_url = publicUrlData.publicUrl;
+		}
+
+		const slug = slugify(title);
+
+		const { error } = await supabase.from('posts').insert({
+			title,
+			content,
+			published,
+			image_url,
+			slug
+		});
+
+		if (error) {
+			console.error('Insert Error:', error);
+			if (error.code === '23505') {
+				return fail(400, { error: 'A post with a similar title already exists. Please use a unique title.' });
+			}
+			return fail(500, { error: 'Database insert failed' });
+		}
+
+		throw redirect(303, '/admin?success=post-created');
+	}
+};

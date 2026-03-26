@@ -1,0 +1,19 @@
+Loading svelte-check in workspace: c:\Users\veron\Documents\chas_klassrum\Projects\vbystroem.github.io
+Getting Svelte diagnostics...
+
+c:\Users\veron\Documents\chas_klassrum\Projects\vbystroem.github.io\[32msrc\routes\+layout.svelte[39m:10:23
+[33mWarn[39m: This reference only captures the initial value of `data`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally (svelte)
+[36m	// Manage the session state using Svelte 5 runes
+	let session = $state([35mdata[36m.session);
+	let supabase = $state(createSupabaseClient());[39m
+
+c:\Users\veron\Documents\chas_klassrum\Projects\vbystroem.github.io\[32msrc\routes\login\+page.svelte[39m:19:13
+[31mError[39m: Property 'error' does not exist on type 'never'. (ts)
+[36m
+	{#if form?.[35merror[36m}
+		<p class="error">Authentication failed. Please try again.</p>[39m
+
+====================================
+[31msvelte-check found 1 error and 1 warning in 2 files
+[39m
