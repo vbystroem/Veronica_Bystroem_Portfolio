@@ -15,21 +15,7 @@
 
 } 
 */
-:root {
-  --white: rgba(255, 255, 255);
-  --grey-light: rgba(225, 225, 225);
-  --grey-midlight: rgba(200, 200, 200);
-  --grey-midlight-2: rgba(175, 175, 175);
-  --grey-midlight-3: rgba(150, 150, 150);
-  --grey-mid: rgba(125, 125, 125);
-  --grey-middark: rgba(100, 100, 100);
-  --grey-middark-2: rgba(75, 75, 75);
-  --grey-middark-3: rgb(50, 50, 50);
-  --grey-dark: rgb(25, 25, 10);
-  --black: rgba(0, 0, 0);
-  --shadow: rgba(0, 0, 0, 0.75);
-  --margin: 0.5rem;
-}
+
 
 .spincard__img {
   animation: rotateAnimation 4s linear infinite;
@@ -148,10 +134,11 @@ body {
 }
 .heading-primary--sub {
   font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
-  font-family: "Funnel Sans", sans-serif;
+  font-family: "Funnel Display", sans-serif;
   font-optical-sizing: auto;
-  font-weight: 500;
+  font-weight: 800;
   font-style: normal;
+  margin-bottom: 2rem;
 }
 
 .heading-secondary {
@@ -475,15 +462,12 @@ em {
 .header {
   z-index: 1;
   margin: 0;
-  width: 99vw;
+  width: 100vw;
   position: fixed;
-  border-top-left-radius: 1rem;
-  border-top-right-radius: 1rem;
-  border: solid 1px var(--grey-midlight-2);
+  border: none;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: var(--grey-light);
+  left: 0;
+  background-color: var(--white);
   flex-shrink: 0;
 }
 .header__container {
@@ -506,13 +490,12 @@ em {
   .header {
     position: fixed;
     bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-bottom: 0.8rem;
-    background-color: var(--grey-light);
-    border-radius: 1rem;
+    left: 0;
+    margin: 0;
+    background-color: var(--white);
+    border-radius: 0;
     flex-shrink: 0;
-    width: unset;
+    width: 100vw;
   }
   .header__link {
     padding: 1rem 2rem;

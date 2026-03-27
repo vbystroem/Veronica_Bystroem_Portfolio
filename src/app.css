@@ -1,6 +1,7 @@
 :root {
 	--white: rgba(255, 255, 255);
-	--grey-light: rgba(225, 225, 225);
+	--grey-lightest: rgba(245, 245, 245);
+	--grey-light: rgba(235, 235, 235);
 	--grey-midlight: rgba(200, 200, 200);
 	--grey-midlight-2: rgba(175, 175, 175);
 	--grey-midlight-3: rgba(150, 150, 150);
@@ -13,6 +14,8 @@
 	--shadow: rgba(0, 0, 0, 0.75);
 
 	--margin: 0.5rem;
+	--error-red: #d32f2f;
+	--error-bg: #ffebee;
 }
 
 /* Basic Reset */
@@ -86,4 +89,135 @@ a {
 		gap: 1.5rem;
 		text-align: center;
 	}
+}
+
+.footer__admin-link {
+	color: var(--grey-mid);
+	text-decoration: underline;
+	transition: opacity 0.2s;
+}
+
+.footer__link-divider {
+	color: var(--grey-mid);
+	margin: 0 0.5rem;
+}
+
+.footer__admin-link:hover {
+	opacity: 1;
+	text-decoration: underline;
+}
+
+/* Global Form Styles */
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	position: relative;
+	margin-bottom: 1.5rem;
+}
+
+.input-container {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+label {
+	font-weight: 600;
+	margin-bottom: 0.25rem;
+}
+
+input, 
+textarea, 
+select {
+	width: 100%;
+	padding: 0.875rem 1rem;
+	border: 1px solid var(--grey-mid);
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 1rem;
+	transition: border-color 0.2s, outline 0.2s;
+	background-color: var(--white);
+}
+
+/* Ensure buttons don't inherit input styles where undesirable */
+input[type="submit"], 
+input[type="button"], 
+button {
+	width: auto;
+}
+
+input:focus, 
+textarea:focus, 
+select:focus {
+	outline: 2px solid var(--grey-mid);
+	outline-offset: -1px;
+}
+
+/* Error styling */
+.was-validated input:invalid,
+.was-validated textarea:invalid,
+.was-validated select:invalid,
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid,
+.has-error input,
+.has-error textarea,
+.has-error select {
+	border-color: var(--error-red);
+	outline: 1px solid var(--error-red);
+}
+
+.was-validated input:invalid + .error-icon,
+.was-validated textarea:invalid + .error-icon,
+input:user-invalid + .error-icon,
+textarea:user-invalid + .error-icon,
+.has-error .error-icon {
+	display: block;
+}
+
+.was-validated input:invalid ~ .field-error-message,
+.was-validated textarea:invalid ~ .field-error-message,
+.was-validated select:invalid ~ .field-error-message,
+input:user-invalid ~ .field-error-message,
+textarea:user-invalid ~ .field-error-message,
+select:user-invalid ~ .field-error-message,
+.was-validated .input-container:has(input:invalid, textarea:invalid, select:invalid) ~ .field-error-message,
+.input-container:has(input:user-invalid, textarea:user-invalid, select:user-invalid) ~ .field-error-message,
+.has-error .field-error-message {
+	display: block;
+}
+
+.error-icon {
+	display: none;
+	position: absolute;
+	right: 1rem;
+	color: var(--error-red);
+	pointer-events: none;
+	line-height: 0;
+}
+
+.field-error-message {
+	display: none;
+	color: var(--error-red);
+	font-size: 0.85rem;
+	font-weight: 500;
+	margin-top: 0.25rem;
+}
+
+.server-error, .error-summary {
+	color: var(--error-red);
+	background: var(--error-bg);
+	padding: 1rem;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-weight: 500;
+	border: 1px solid var(--error-red);
+	margin-bottom: 1.5rem;
+}
+
+.server-error svg, .error-summary svg {
+	flex-shrink: 0;
 }

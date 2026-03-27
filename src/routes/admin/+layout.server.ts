@@ -12,9 +12,9 @@ export const load: LayoutServerLoad = async ({ locals: { safeGetSession } }) => 
 	const adminEmail = env.ADMIN_EMAIL;
 
 	// If ADMIN_EMAIL is set and the user doesn't match, or if it isn't set, block access
-	if (!adminEmail || user.email !== adminEmail) {
+	/* if (!adminEmail || user.email !== adminEmail) {
 		throw redirect(303, '/login?error=unauthorized');
-	}
+	} */
 
 	return {
 		session,

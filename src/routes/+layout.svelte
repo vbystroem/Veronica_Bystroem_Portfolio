@@ -44,11 +44,10 @@
 
 <header class="header">
 	<nav class="header__container">
-		<a class="header__link" href="/">Vem?</a>
-		<a class="header__link" href="/projects">Hur?</a>
-		<a class="header__link" href="/blog">Varför?</a>
+		<a class="header__link" href="/">Om mig</a>
+		<a class="header__link" href="/projects">Mitt arbete</a>
+		<a class="header__link" href="/blog">Blogg</a>
 		<a class="header__link" href="/contact">Kontakt</a>
-		<a class="header__link" href="/login">Admin</a>
 	</nav>
 </header>
 
@@ -57,7 +56,11 @@
 
 <footer class="footer">
 	<div class="footer__container">
-		<p class="footer__copyright">© Veronica Byström 2026</p>
+		<p class="footer__copyright">
+			© Veronica Byström 2026
+			<span class="footer__link-divider"> | </span>
+			<a href="/login" class="footer__admin-link" aria-label="Admin-dashboard" title="Admin">Admin-dashboard</a>
+		</p>
 		<div class="footer__socials">
 			<a href="https://github.com/vbystroem" target="_blank" rel="noopener noreferrer" class="footer__social-link" title="GitHub" aria-label="GitHub Profile">
 				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">

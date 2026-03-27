@@ -1,33 +1,32 @@
 <script lang="ts">
 	let { data } = $props();
-	let project = data.project;
 </script>
 
 <svelte:head>
-	<title>{project.title} - Portfolio</title>
+	<title>{data.project.title} - Portfolio</title>
 </svelte:head>
 
 <main class="project-view">
-	{#if project.image_url}
-		<img class="project-image" src={project.image_url} alt={project.title} />
+	{#if data.project.image_url}
+		<img class="project-image" src={data.project.image_url} alt={data.project.title} />
 	{/if}
 	
 	<h1 class="heading-primary">
-		<span class="heading-primary--main">{project.title}</span>
+		<span class="heading-primary--main">{data.project.title}</span>
 	</h1>
 
 	<section class="project-details">
 		<div class="links">
-			{#if project.live_url}
-				<a href={project.live_url} target="_blank" class="btn">View Live</a>
+			{#if data.project.live_url}
+				<a href={data.project.live_url} target="_blank" class="btn">View Live</a>
 			{/if}
-			{#if project.github_url}
-				<a href={project.github_url} target="_blank" class="btn">View on GitHub</a>
+			{#if data.project.github_url}
+				<a href={data.project.github_url} target="_blank" class="btn">View on GitHub</a>
 			{/if}
 		</div>
 
 		<div class="description">
-			<p>{project.description}</p>
+			<p>{data.project.description}</p>
 		</div>
 	</section>
 </main>

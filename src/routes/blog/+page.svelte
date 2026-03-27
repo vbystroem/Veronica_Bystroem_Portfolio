@@ -80,15 +80,6 @@
 		justify-content: space-between;
 	}
 
-	.card-content h2 {
-		font-family: 'Funnel Display', sans-serif;
-		font-weight: 800;
-		font-size: 1.75rem;
-		line-height: 1.2;
-		margin-bottom: 1rem;
-		color: var(--black);
-	}
-
 	.card-content p {
 		font-size: 0.75rem;
 		color: var(--grey-mid);

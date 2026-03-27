@@ -3,45 +3,81 @@
 
 	let { form } = $props();
 	let submitting = $state(false);
+	let wasValidated = $state(false);
 </script>
 
 <svelte:head>
-	<title>New Blog Post - Admin</title>
+	<title>Nytt blogginlägg - Admin</title>
 </svelte:head>
 
 <main class="form-container">
 	<header>
-		<h1>Add New Blog Post</h1>
-		<a href="/admin" class="back-link">← Back to Dashboard</a>
+		<h1>Lägg till nytt blogginlägg</h1>
+		<a href="/admin" class="back-link">← Tillbaka till instrumentpanelen</a>
 	</header>
 
-	<form method="POST" action="?/create" use:enhance={() => {
-		submitting = true;
-		return async ({ update }) => {
-			await update();
-			submitting = false;
-		};
-	}} enctype="multipart/form-data">
-		<label for="title">Title <span class="required">*</span></label>
-		<input type="text" id="title" name="title" required />
+	<form 
+		method="POST" 
+		action="?/create" 
+		class:was-validated={wasValidated}
+		novalidate
+		use:enhance={() => {
+			submitting = true;
+			wasValidated = true;
+			return async ({ update }) => {
+				await update();
+				submitting = false;
+			};
+		}} 
+		enctype="multipart/form-data"
+	>
+		<div class="form-group">
+			<label for="title">Titel <span class="required">*</span></label>
+			<div class="input-container">
+				<input type="text" id="title" name="title" required placeholder="Inläggets titel" />
+				<span class="error-icon" aria-hidden="true">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+						<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+					</svg>
+				</span>
+			</div>
+			<p class="field-error-message">fältet är obligatoriskt</p>
+		</div>
 
-		<label for="content">Markdown Content</label>
-		<textarea id="content" name="content" rows="12"></textarea>
+		<div class="form-group">
+			<label for="content">Markdown-innehåll <span class="required">*</span></label>
+			<div class="input-container">
+				<textarea id="content" name="content" required rows="12" placeholder="Skriv ditt inlägg här..."></textarea>
+				<span class="error-icon" aria-hidden="true">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+						<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+					</svg>
+				</span>
+			</div>
+			<p class="field-error-message">fältet är obligatoriskt</p>
+		</div>
 
-		<label for="image">Blog Image</label>
-		<input type="file" id="image" name="image" accept="image/*" />
+		<div class="form-group">
+			<label for="image">Bloggbild</label>
+			<input type="file" id="image" name="image" accept="image/*" />
+		</div>
 
 		<div class="checkbox-wrapper">
 			<input type="checkbox" id="published" name="published" value="true" />
-			<label for="published">Publish immediately</label>
+			<label for="published">Publicera omedelbart</label>
 		</div>
 
 		{#if form?.error}
-			<p class="error">{form.error}</p>
+			<div class="server-error">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+					<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+				</svg>
+				<span>{form.error}</span>
+			</div>
 		{/if}
 
-		<button type="submit" disabled={submitting}>
-			{submitting ? 'Creating...' : 'Create Post'}
+		<button type="submit" disabled={submitting} class="btn-submit">
+			{submitting ? 'Skapar...' : 'Skapa inlägg'}
 		</button>
 	</form>
 </main>
@@ -64,39 +100,27 @@
 		color: var(--grey-mid);
 	}
 
-	form {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
-	label {
-		font-weight: 600;
-	}
-
-	input[type="text"], textarea {
-		padding: 0.75rem;
-		border: 1px solid var(--grey-light);
-		border-radius: 4px;
-		font-family: inherit;
-	}
-
 	.checkbox-wrapper {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-		margin-top: 0.5rem;
+		margin: 1rem 0;
 	}
 
 	.checkbox-wrapper label {
-		font-weight: 400;
+		font-weight: 500;
+		margin-bottom: 0;
+	}
+
+	.checkbox-wrapper input {
+		width: auto;
 	}
 
 	.required {
-		color: red;
+		color: var(--error-red);
 	}
 
-	button {
+	.btn-submit {
 		margin-top: 1rem;
 		padding: 1rem;
 		background: var(--grey-dark);
@@ -105,17 +129,15 @@
 		border-radius: 4px;
 		cursor: pointer;
 		font-size: 1rem;
+		transition: background 0.2s;
 	}
 
-	button:disabled {
+	.btn-submit:hover:not(:disabled) {
+		background: var(--black);
+	}
+
+	.btn-submit:disabled {
 		opacity: 0.7;
 		cursor: not-allowed;
-	}
-
-	.error {
-		color: red;
-		background: #ffebee;
-		padding: 0.75rem;
-		border-radius: 4px;
 	}
 </style>
