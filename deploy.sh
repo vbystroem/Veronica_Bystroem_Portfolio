@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# When you want to deploy, run this script in the terminal.
+# When you want to deploy, run this script in a git bash terminal.
 # ./deploy.sh
 
 # --- CONFIGURATION ---

@@ -115,38 +115,6 @@
 </main>
 
 <style>
-	form {
-		width: min(600px, 93.5vw);
-	}
-
-	.contact-page {
-		margin: 4rem auto;
-		padding: 0 2rem;
-	}
-
-	header {
-		text-align: center;
-		margin-bottom: 3rem;
-	}
-
-	.subtitle {
-		font-size: 1.25rem;
-		color: var(--grey-mid);
-		margin-top: 1rem;
-	}
-
-	.success-message {
-		text-align: center;
-		padding: 3rem;
-		background: #e8f5e9;
-		border-radius: 8px;
-		color: #2e7d32;
-	}
-
-	.success-message h2 {
-		margin-bottom: 1rem;
-	}
-
 	.contact-page {
 		margin: 4rem auto;
 		padding: 0 2rem;
@@ -176,7 +144,7 @@
 	}
 
 	form {
-		width: min(600px, 93.5vw);
+		width: min(600px, 100%);
 		margin: 0 auto;
 		display: flex;
 		flex-direction: column;
