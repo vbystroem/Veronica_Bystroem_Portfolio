@@ -13,36 +13,36 @@ export const actions: Actions = {
 		const message = formData.get('message')?.toString();
 
 		if (!name || !email || !message) {
-			return fail(400, { error: 'Please provide all required fields' });
+			return fail(400, { error: 'Vänligen fyll i alla obligatoriska fält' });
 		}
 
 		if (!resend) {
-			console.log('--- SIMULATED EMAIL SEND ---');
-			console.log(`From: ${name} <${email}>`);
-			console.log(`To: ${ADMIN_EMAIL}`);
-			console.log(`Message: ${message}`);
+			console.log('--- SIMULERAD E-POSTSKICKNING ---');
+			console.log(`Från: ${name} <${email}>`);
+			console.log(`Till: ${ADMIN_EMAIL}`);
+			console.log(`Meddelande: ${message}`);
 			// Fallback if API key is not configured
 			return { success: true, dummy: true };
 		}
 
 		try {
 			const { error } = await resend.emails.send({
-				from: 'Portfolio Contact Form <onboarding@resend.dev>', // usually needs a verified domain, using their default for dev
+				from: 'Portfolio Kontaktformulär <onboarding@resend.dev>', // usually needs a verified domain, using their default for dev
 				to: [ADMIN_EMAIL || 'veronica.bystroem@gmail.com'],
-				subject: `New Message from ${name} on your Portfolio`,
+				subject: `Nytt meddelande från ${name} på din Portfolio`,
 				replyTo: email,
-				text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+				text: `Namn: ${name}\nE-post: ${email}\n\nMeddelande:\n${message}`,
 			});
 
 			if (error) {
 				console.error('Resend Error:', error);
-				return fail(500, { error: 'Error sending email via API' });
+				return fail(500, { error: 'Ett fel uppstod när e-postmeddelandet skulle skickas via API:et' });
 			}
 
 			return { success: true };
 		} catch (err) {
 			console.error('Server Error:', err);
-			return fail(500, { error: 'Internal server error while sending email' });
+			return fail(500, { error: 'Ett internt serverfel uppstod vid sändning av e-post' });
 		}
 	}
 };

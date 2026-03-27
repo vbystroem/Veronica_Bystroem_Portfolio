@@ -2,21 +2,20 @@
 	import snarkdown from 'snarkdown';
 	
 	let { data } = $props();
-	let post = data.post;
-	let rendered_content = $derived(post.content ? snarkdown(post.content) : '');
+	let rendered_content = $derived(data.post.content ? snarkdown(data.post.content) : '');
 </script>
 
 <svelte:head>
-	<title>{post.title} - Portfolio Blog</title>
+	<title>{data.post.title} - Portfolio Blog</title>
 </svelte:head>
 
 <main>
-	{#if post.image_url}
-		<img class="big-img" src={post.image_url} alt="" />
+	{#if data.post.image_url}
+		<img class="big-img" src={data.post.image_url} alt="" />
 	{/if}
 
 	<h1 class="heading-primary">
-		<span class="heading-primary--main">{post.title}</span>
+		<span class="heading-primary--main">{data.post.title}</span>
 	</h1>
 
 	<section class="essay">

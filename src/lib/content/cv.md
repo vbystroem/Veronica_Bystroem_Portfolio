@@ -45,5 +45,5 @@ Bred utbildning inom IT-sfären: Frontendutveckling, Databashantering, Verksamhe
 
 # Språk
 
-- **Svenska:** Modersmål / Flytande  
-- **Engelska:** Flytande
+- 🇸🇪 *Svenska:* Modersmål / Flytande  
+- 🇬🇧 *Engelska:* Flytande

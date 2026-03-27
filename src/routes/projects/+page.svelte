@@ -40,7 +40,8 @@
 			</details>\n`;
 		}
 		
-		return html;
+		const finalHtml = html.replace(/<table/g, '<div class="table-container"><table').replace(/<\/table>/g, '</table></div>');
+		return finalHtml;
 	}
 
 	let rendered_cv = $derived(wrapSectionsInDetails(data.cv));
@@ -52,7 +53,7 @@
 
 <main class="hub-page">
 	<h1 class="heading-primary">
-		<span class="heading-primary--main">Mitt CV & Mina Projekt</span>
+		<span class="heading-primary--main">CV & Projekt</span>
 	</h1>
 
 	<section class="cv-section">
@@ -150,8 +151,10 @@
 
 	/* CV Markdown Styles */
 	.cv-section {
-		margin-bottom: 4rem;
-		padding: 0;
+		margin-block: 4rem;
+		padding: 3rem 1rem;
+		background-color: var(--grey-light);
+		width: 100vw;
 	}
 
 	.projects-heading {
@@ -168,7 +171,7 @@
 		display: block;
 		width: min(800px, 93.5vw);
 		margin: 0 auto 1.5rem auto;
-		border: 1px solid var(--grey-light);
+		border: 1px solid var(--grey-midlight);
 		border-radius: 12px;
 		background-color: var(--white);
 		transition: all 0.3s ease;
@@ -285,25 +288,35 @@
 		margin: 3rem 0;
 	}
 
-	/* Table Styles */
+	:global(.table-container) {
+		width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		margin: 2rem 0;
+		border-radius: 8px;
+		border: 1px solid var(--grey-light);
+	}
+
 	:global(.markdown-content table) {
 		width: 100%;
 		border-collapse: collapse;
-		margin: 2rem 0;
+		margin: 0;
 		font-size: 1rem;
+		min-width: 600px;
 	}
 
 	:global(.markdown-content th) {
-		background-color: var(--grey-light);
+		background-color: var(--grey-lightest);
 		text-align: left;
-		padding: 12px;
-		font-weight: 600;
-		border-bottom: 2px solid var(--grey-midlight-2);
+		padding: 12px 16px;
+		font-weight: 700;
+		border-bottom: 2px solid var(--grey-light);
+		white-space: nowrap;
 	}
 
 	:global(.markdown-content td) {
-		padding: 12px;
-		border-bottom: 1px solid var(--grey-light);
+		padding: 12px 16px;
+		border-bottom: 1px solid var(--grey-lightest);
 	}
 
 	:global(.markdown-content tr:last-child td) {
