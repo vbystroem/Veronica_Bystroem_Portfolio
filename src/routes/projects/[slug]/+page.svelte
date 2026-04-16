@@ -1,5 +1,10 @@
 <script lang="ts">
+	import { marked } from "marked";
+	import LightboxGallery from "$lib/components/LightboxGallery.svelte";
+
 	let { data } = $props();
+
+	let parsedContent = $derived(data.project.content ? marked.parse(data.project.content) : "");
 </script>
 
 <svelte:head>
@@ -25,9 +30,19 @@
 			{/if}
 		</div>
 
-		<div class="description">
-			<p>{data.project.description}</p>
-		</div>
+		{#if data.project.description}
+			<div class="description">
+				<p>{data.project.description}</p>
+			</div>
+		{/if}
+
+		{#if parsedContent}
+			<div class="markdown-content project-markdown">
+				{@html parsedContent}
+			</div>
+		{/if}
+
+		<LightboxGallery images={data.project.screenshots} />
 	</section>
 </main>
 
@@ -81,5 +96,10 @@
 		line-height: 1.6;
 		color: var(--grey-dark);
 		white-space: pre-wrap;
+	}
+
+	.project-markdown {
+		margin-top: 3rem;
+		margin-bottom: 3rem;
 	}
 </style>

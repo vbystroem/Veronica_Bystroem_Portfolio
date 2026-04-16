@@ -7,9 +7,11 @@ export const actions: Actions = {
 		const formData = await request.formData();
 		const title = formData.get('title') as string;
 		const description = formData.get('description') as string;
+		const content = formData.get('content') as string;
 		const github_url = formData.get('github_url') as string;
 		const live_url = formData.get('live_url') as string;
 		const image = formData.get('image') as File;
+		const screenshots = formData.getAll('screenshots') as File[];
 
 		if (!title) {
 			return fail(400, { error: 'Title is required' });
@@ -39,15 +41,31 @@ export const actions: Actions = {
 			image_url = publicUrlData.publicUrl;
 		}
 
+		let screenshots_urls: string[] = [];
+		if (screenshots && screenshots.length > 0) {
+			for (const file of screenshots) {
+				if (file.size === 0) continue;
+				const fileExt = file.name.split('.').pop();
+				const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+				const { error: uploadError } = await supabase.storage.from('project-media').upload(fileName, file);
+				if (!uploadError) {
+					const { data: publicData } = supabase.storage.from('project-media').getPublicUrl(fileName);
+					screenshots_urls.push(publicData.publicUrl);
+				}
+			}
+		}
+
 		const slug = slugify(title);
 
 		const { error } = await supabase.from('projects').insert({
 			title,
 			description,
+			content,
 			github_url,
 			live_url,
 			image_url,
-			slug
+			slug,
+			screenshots: screenshots_urls.length > 0 ? screenshots_urls : null
 		});
 
 		if (error) {

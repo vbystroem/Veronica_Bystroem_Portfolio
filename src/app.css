@@ -1,157 +1,172 @@
 :root {
-	--white: rgba(255, 255, 255);
-	--grey-lightest: rgba(245, 245, 245);
-	--grey-light: rgba(235, 235, 235);
-	--grey-midlight: rgba(200, 200, 200);
-	--grey-midlight-2: rgba(175, 175, 175);
-	--grey-midlight-3: rgba(150, 150, 150);
-	--grey-mid: rgba(125, 125, 125);
-	--grey-middark: rgba(100, 100, 100);
-	--grey-middark-2: rgba(75, 75, 75);
-	--grey-middark-3: rgb(50, 50, 50);
-	--grey-dark: rgb(25, 25, 10);
-	--black: rgba(0, 0, 0);
-	--shadow: rgba(0, 0, 0, 0.75);
+  --white: rgba(255, 255, 255);
+  --grey-lightest: rgb(247, 247, 247);
+  --grey-light: rgba(240, 240, 240);
+  --grey-midlight: rgb(216, 216, 216);
+  --grey-midlight-2: rgba(175, 175, 175);
+  --grey-midlight-3: rgba(150, 150, 150);
+  --grey-mid: rgba(125, 125, 125);
+  --grey-middark: rgba(100, 100, 100);
+  --grey-middark-2: rgba(75, 75, 75);
+  --grey-middark-3: rgb(50, 50, 50);
+  --grey-dark: rgb(25, 25, 10);
+  --black: rgba(0, 0, 0);
+  --shadow: rgba(0, 0, 0, 0.75);
 
-	--margin: 0.5rem;
-	--error-red: #d32f2f;
-	--error-bg: #ffebee;
+  --margin: 0.5rem;
+  --error-red: #d32f2f;
+  --error-bg: #ffebee;
 }
 
 /* Basic Reset */
 * {
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-	background-color: var(--white);
-	color: var(--grey-dark);
-	line-height: 1.6;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+  background-color: var(--grey-light);
+  color: var(--grey-dark);
+  line-height: 1.6;
 }
 
 a {
-	color: inherit;
-	text-decoration: none;
-	
-	&:hover {
-		text-decoration: underline;
-	}
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .footer {
-	padding: 2rem 1rem;
-	background-color: transparent;
-	border-top: 1px solid var(--grey-light);
-	margin-top: 4rem;
+  padding: 2rem 1rem;
+  background-color: transparent;
+  border-top: 1px solid var(--grey-midlight);
+  margin-top: 4rem;
 }
 
 /* On mobile/tablet, the header is fixed at the bottom, so we need extra padding for the footer to be visible */
 @media screen and (max-width: 56.25em) {
-	.footer {
-		padding-bottom: 12rem;
-	}
+  .footer {
+    padding-bottom: 12rem;
+  }
 }
 
 .footer__container {
-	max-width: 1200px;
-	margin: 0 auto;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	color: var(--grey-mid);
-	font-size: clamp(0.7rem, 0.6rem + 0.4vw, 1rem);
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--grey-mid);
+  font-size: clamp(0.7rem, 0.6rem + 0.4vw, 1rem);
 }
 
 .footer__socials {
-	display: flex;
-	gap: 1.5rem;
+  display: flex;
+  gap: 1.5rem;
 }
 
 .footer__social-link {
-	color: var(--grey-middark-2);
-	transition: color 0.2s, transform 0.2s;
-	display: flex;
-	align-items: center;
+  color: var(--grey-middark-2);
+  transition:
+    color 0.2s,
+    transform 0.2s;
+  display: flex;
+  align-items: center;
 }
 
 .footer__social-link:hover {
-	color: var(--black);
-	text-decoration: none;
-	transform: translateY(-2px);
+  color: var(--black);
+  text-decoration: none;
+  transform: translateY(-2px);
 }
 
 @media (max-width: 600px) {
-	.footer__container {
-		flex-direction: column;
-		gap: 1.5rem;
-		text-align: center;
-	}
+  .footer__container {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
 }
 
 .footer__admin-link {
-	color: var(--grey-mid);
-	text-decoration: underline;
-	transition: opacity 0.2s;
+  color: var(--grey-mid);
+  text-decoration: underline;
+  transition: opacity 0.2s;
 }
 
 .footer__link-divider {
-	color: var(--grey-mid);
-	margin: 0 0.5rem;
+  color: var(--grey-mid);
+  margin: 0 0.5rem;
 }
 
 .footer__admin-link:hover {
-	opacity: 1;
-	text-decoration: underline;
+  opacity: 1;
+  text-decoration: underline;
 }
 
 /* Global Form Styles */
 .form-group {
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
-	position: relative;
-	margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  margin-bottom: 1.5rem;
 }
 
 .input-container {
-	position: relative;
-	display: flex;
-	align-items: center;
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 label {
-	font-weight: 600;
-	margin-bottom: 0.25rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
 }
 
-input, 
-textarea, 
+input,
+textarea,
 select {
-	width: 100%;
-	padding: 0.875rem 1rem;
-	border: 1px solid var(--grey-mid);
-	border-radius: 4px;
-	font-family: inherit;
-	font-size: 1rem;
-	transition: border-color 0.2s, outline 0.2s;
-	background-color: var(--white);
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--grey-mid);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition:
+    border-color 0.2s,
+    outline 0.2s;
+  background-color: var(--white);
 }
 
 /* Ensure buttons don't inherit input styles where undesirable */
-input[type="submit"], 
-input[type="button"], 
+input[type="submit"],
+input[type="button"],
 button {
-	width: auto;
+  width: auto;
 }
 
-input:focus, 
-textarea:focus, 
+input:focus,
+textarea:focus,
 select:focus {
-	outline: 2px solid var(--grey-mid);
-	outline-offset: -1px;
+  outline: 2px solid var(--grey-mid);
+  outline-offset: -1px;
 }
 
 /* Error styling */
@@ -164,8 +179,8 @@ select:user-invalid,
 .has-error input,
 .has-error textarea,
 .has-error select {
-	border-color: var(--error-red);
-	outline: 1px solid var(--error-red);
+  border-color: var(--error-red);
+  outline: 1px solid var(--error-red);
 }
 
 .was-validated input:invalid + .error-icon,
@@ -173,7 +188,7 @@ select:user-invalid,
 input:user-invalid + .error-icon,
 textarea:user-invalid + .error-icon,
 .has-error .error-icon {
-	display: block;
+  display: block;
 }
 
 .was-validated input:invalid ~ .field-error-message,
@@ -182,42 +197,224 @@ textarea:user-invalid + .error-icon,
 input:user-invalid ~ .field-error-message,
 textarea:user-invalid ~ .field-error-message,
 select:user-invalid ~ .field-error-message,
-.was-validated .input-container:has(input:invalid, textarea:invalid, select:invalid) ~ .field-error-message,
-.input-container:has(input:user-invalid, textarea:user-invalid, select:user-invalid) ~ .field-error-message,
+.was-validated
+  .input-container:has(input:invalid, textarea:invalid, select:invalid)
+  ~ .field-error-message,
+.input-container:has(
+    input:user-invalid,
+    textarea:user-invalid,
+    select:user-invalid
+  )
+  ~ .field-error-message,
 .has-error .field-error-message {
-	display: block;
+  display: block;
 }
 
 .error-icon {
-	display: none;
-	position: absolute;
-	right: 1rem;
-	color: var(--error-red);
-	pointer-events: none;
-	line-height: 0;
+  display: none;
+  position: absolute;
+  right: 1rem;
+  color: var(--error-red);
+  pointer-events: none;
+  line-height: 0;
 }
 
 .field-error-message {
-	display: none;
-	color: var(--error-red);
-	font-size: 0.85rem;
-	font-weight: 500;
-	margin-top: 0.25rem;
+  display: none;
+  color: var(--error-red);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
 }
 
-.server-error, .error-summary {
-	color: var(--error-red);
-	background: var(--error-bg);
-	padding: 1rem;
-	border-radius: 4px;
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	font-weight: 500;
-	border: 1px solid var(--error-red);
-	margin-bottom: 1.5rem;
+.server-error,
+.error-summary {
+  color: var(--error-red);
+  background: var(--error-bg);
+  padding: 1rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--error-red);
+  margin-bottom: 1.5rem;
 }
 
-.server-error svg, .error-summary svg {
-	flex-shrink: 0;
+.server-error svg,
+.error-summary svg {
+  flex-shrink: 0;
+}
+
+/* Global Markdown Content Styles */
+.markdown-content h1 {
+  display: none; /* Hide H1 if any were missed by regex */
+}
+
+.markdown-content h2 {
+  font-family: "Funnel Display", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--grey-light);
+  color: var(--black);
+}
+
+.markdown-content h3 {
+  font-family: "Funnel Display", sans-serif;
+  font-weight: 800;
+  font-size: 1.33rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.markdown-content h3 img {
+  height: 1.5rem;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.markdown-content h3 strong {
+  font-weight: inherit;
+  color: inherit;
+}
+
+.markdown-content p,
+.markdown-content li {
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  color: var(--grey-dark);
+}
+
+.markdown-content strong {
+  color: var(--black);
+}
+
+.markdown-content ul {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.markdown-content li {
+  margin-bottom: 0.5rem;
+}
+
+.markdown-content hr {
+  border: 0;
+  height: 1px;
+  background: var(--grey-midlight);
+  margin: 3rem 0;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 2rem 0;
+  border-radius: 8px;
+  border: 1px solid var(--grey-midlight);
+}
+
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 1rem;
+  min-width: 600px;
+}
+
+.markdown-content th {
+  background-color: var(--white);
+  text-align: left;
+  padding: 12px 16px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--grey-mid);
+  white-space: nowrap;
+  border-radius: 8px 8px 0 0;
+}
+
+.markdown-content td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--grey-midlight);
+}
+
+.markdown-content tr:last-child td {
+  border-bottom: none;
+}
+
+/* Strikethrough */
+.markdown-content del {
+  color: var(--grey-mid);
+  text-decoration: line-through;
+}
+
+/* Blockquotes */
+.markdown-content blockquote {
+  position: relative;
+  margin: 2rem 0;
+  padding: 1.5rem 2rem;
+  background-color: var(--grey-midlight);
+  border-left: 4px solid var(--grey-middark);
+  border-radius: 0 8px 8px 0;
+  color: var(--grey-middark-2);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.markdown-content blockquote p {
+  margin-bottom: 0;
+  color: inherit;
+}
+
+/* Quote Icon Decoration */
+/* .markdown-content blockquote::before {
+  content: "“";
+  position: absolute;
+  top: -0.5rem;
+  left: 0.5rem;
+  font-family: "Jacquard 24", serif;
+  font-size: 6rem;
+  color: var(--grey-mid);
+  line-height: 1;
+  opacity: 0.3;
+} */
+
+/* Inline Code */
+.markdown-content code {
+  font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  background-color: var(--grey-lightest);
+  color: var(--error-red); /* Giving it a slight accent color */
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  border: 1px solid var(--grey-light);
+}
+
+/* Code Blocks (pre) */
+.markdown-content pre {
+  background-color: var(--grey-dark);
+  color: var(--grey-lightest);
+  padding: 1.5rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 2rem 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--black);
+}
+
+.markdown-content pre code {
+  /* Override inline code styles for code inside a block */
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+  font-size: 0.95em;
 }
