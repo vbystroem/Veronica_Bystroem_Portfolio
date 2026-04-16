@@ -50,6 +50,11 @@
 		</div>
 
 		<div class="form-group">
+			<label for="content">Markdown Innehåll (Lång beskrivning)</label>
+			<textarea id="content" name="content" rows="10">{data.project.content || ''}</textarea>
+		</div>
+
+		<div class="form-group">
 			<label for="github_url">GitHub-URL</label>
 			<input type="url" id="github_url" name="github_url" value={data.project.github_url || ''} />
 		</div>
@@ -60,10 +65,18 @@
 		</div>
 
 		<div class="form-group">
-			<label for="image">Uppdatera projektbild (Lämna tom för att behålla nuvarande)</label>
+			<label for="image">Uppdatera projektbild (Huvudbild) (Lämna tom för att behålla nuvarande)</label>
 			<input type="file" id="image" name="image" accept="image/*" />
 			{#if data.project.image_url}
 				<p class="current-image">Nuvarande bild: <a href={data.project.image_url} target="_blank">Visa</a></p>
+			{/if}
+		</div>
+
+		<div class="form-group">
+			<label for="screenshots">Lägg till nya skärmdumpar (Läggs till i befintligt galleri)</label>
+			<input type="file" id="screenshots" name="screenshots" accept="image/*" multiple />
+			{#if data.project.screenshots && data.project.screenshots.length > 0}
+				<p class="current-image">Har {data.project.screenshots.length} skärmdumpar inlagda för närvarande.</p>
 			{/if}
 		</div>
 

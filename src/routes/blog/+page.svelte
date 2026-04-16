@@ -42,7 +42,7 @@
 
 	.card-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 		gap: 2.5rem;
 	}
 
@@ -66,7 +66,7 @@
 
 	.card-img {
 		width: 100%;
-		aspect-ratio: 9 / 10;
+		aspect-ratio: 3 / 4;
 		object-fit: cover;
 		display: block;
 		background-color: var(--grey-lightest);

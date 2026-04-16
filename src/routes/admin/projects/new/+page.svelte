@@ -50,6 +50,11 @@
 		</div>
 
 		<div class="form-group">
+			<label for="content">Markdown Innehåll (Lång beskrivning)</label>
+			<textarea id="content" name="content" rows="10" placeholder="# Rubrik..."></textarea>
+		</div>
+
+		<div class="form-group">
 			<label for="github_url">GitHub-URL</label>
 			<input type="url" id="github_url" name="github_url" placeholder="https://github.com/..." />
 		</div>
@@ -60,8 +65,13 @@
 		</div>
 
 		<div class="form-group">
-			<label for="image">Projektbild</label>
+			<label for="image">Projektbild (Huvudbild)</label>
 			<input type="file" id="image" name="image" accept="image/*" />
+		</div>
+
+		<div class="form-group">
+			<label for="screenshots">Skärmdumpar (För galleriet)</label>
+			<input type="file" id="screenshots" name="screenshots" accept="image/*" multiple />
 		</div>
 
 		{#if form?.error}
