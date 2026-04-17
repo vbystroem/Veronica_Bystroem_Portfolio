@@ -3,6 +3,7 @@
   import { onMount } from "svelte";
   import { createSupabaseClient } from "$lib/supabase";
   import "../app.css";
+  import "../style.css";
 
   let { data, children } = $props();
 
@@ -25,7 +26,6 @@
 
 <svelte:head>
   <title>Veronica Byström - Portfolio</title>
-  <link rel="stylesheet" href="/css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link
     rel="preconnect"
