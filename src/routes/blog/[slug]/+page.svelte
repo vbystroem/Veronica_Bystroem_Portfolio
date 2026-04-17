@@ -28,30 +28,5 @@
 	</section>
 </main>
 
-<style>
-	/* Global rules for markdown content to match Varför's styles */
-	:global(.markdown-content p) {
-		font-family: inherit;
-		font-size: inherit;
-		color: inherit;
-		margin-bottom: 2rem;
-		/* mimicking .paragraph */
-		font-size: 1.25rem;
-		line-height: 1.5;
-	}
 
-	:global(.markdown-content a) {
-		text-decoration: underline;
-		font-weight: 600;
-	}
 
-	:global(.markdown-content em) {
-		font-style: italic;
-	}
-
-	:global(.markdown-content br) {
-		display: block;
-		margin: 1.2rem 0;
-		content: "";
-	}
-</style>

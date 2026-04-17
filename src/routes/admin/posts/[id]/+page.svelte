@@ -92,50 +92,5 @@
 	</form>
 </main>
 
-<style>
-	.form-container { max-width: 800px; margin: 2rem auto; padding: 0 2rem; }
-	header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-	.back-link { color: var(--grey-mid); }
-	
-	.checkbox-wrapper { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0; }
-	.checkbox-wrapper label { font-weight: 500; margin-bottom: 0; }
-	.checkbox-wrapper input { width: auto; }
-	
-	.required { color: var(--error-red); }
-	
-	.btn-submit {
-		margin-top: 1rem;
-		padding: 1rem;
-		background: var(--grey-dark);
-		color: var(--white);
-		border: none;
-		border-radius: 4px;
-		cursor: pointer;
-		font-size: 1rem;
-		transition: background 0.2s;
-	}
 
-	.btn-submit:hover:not(:disabled) {
-		background: var(--black);
-	}
 
-	.btn-submit:disabled {
-		opacity: 0.7;
-		cursor: not-allowed;
-	}
-
-	.current-image { font-size: 0.85rem; color: var(--grey-mid); margin-top: 0.25rem; }
-	
-	.danger-zone { margin-top: 3rem; padding-top: 2rem; border-top: 2px dashed #ffcdd2; }
-	.danger-zone h2 { color: #d32f2f; margin-bottom: 1rem; }
-	.danger-zone .btn-danger { background: #d32f2f; margin-top: 0; }
-	
-	.btn-danger {
-		padding: 0.75rem 1.5rem;
-		color: var(--white);
-		border: none;
-		border-radius: 4px;
-		cursor: pointer;
-		font-weight: 600;
-	}
-</style>

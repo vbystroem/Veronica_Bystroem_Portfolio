@@ -1,0 +1,37 @@
+:root {
+  --white: rgb(255, 255, 255);
+  --grey-lightest: rgb(247, 247, 247);
+  --grey-light: rgb(240, 240, 240);
+  --grey-midlight: rgb(216, 216, 216);
+  --grey-midlight-2: rgb(175, 175, 175);
+  --grey-midlight-3: rgb(150, 150, 150);
+  --grey-mid: rgb(125, 125, 125);
+  --grey-middark: rgb(100, 100, 100);
+  --grey-middark-2: rgb(75, 75, 75);
+  --grey-middark-3: rgb(50, 50, 50);
+  --grey-dark: rgb(25, 25, 10);
+  --black: rgb(0, 0, 0);
+  --shadow: rgba(0, 0, 0, 0.25);
+  --error-red: #d32f2f;
+  --error-bg: #ffebee;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3.25rem;
+  --space-2xl: 5.25rem;
+  --space-3xl: 8.5rem;
+  --space-4xl: 13.75rem;
+  --space-5xl: 22.25rem;
+
+  --radius-s: 0.25rem;
+  --radius-m: 0.5rem;
+  --radius-l: 1rem;
+
+  --card-radius: var(--radius-m);
+
+  /* Global browser behavior */
+  interpolate-size: allow-keywords;
+}

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import InlineImageUploader from '$lib/components/InlineImageUploader.svelte';
 
 	let { form } = $props();
 	let submitting = $state(false);
@@ -51,6 +52,7 @@
 
 		<div class="form-group">
 			<label for="content">Markdown Innehåll (Lång beskrivning)</label>
+			<InlineImageUploader />
 			<textarea id="content" name="content" rows="10" placeholder="# Rubrik..."></textarea>
 		</div>
 
@@ -89,63 +91,5 @@
 	</form>
 </main>
 
-<style>
-	.form-container {
-		max-width: 600px;
-		margin: 2rem auto;
-		padding: 0 2rem;
-	}
 
-	header {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		margin-bottom: 2rem;
-	}
 
-	.back-link {
-		color: var(--grey-mid);
-	}
-
-	.form-container {
-		max-width: 600px;
-		margin: 2rem auto;
-		padding: 0 2rem;
-	}
-
-	header {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		margin-bottom: 2rem;
-	}
-
-	.back-link {
-		color: var(--grey-mid);
-	}
-
-	.required {
-		color: var(--error-red);
-	}
-
-	.btn-submit {
-		margin-top: 1rem;
-		padding: 1rem;
-		background: var(--grey-dark);
-		color: var(--white);
-		border: none;
-		border-radius: 4px;
-		cursor: pointer;
-		font-size: 1rem;
-		transition: background 0.2s;
-	}
-
-	.btn-submit:hover:not(:disabled) {
-		background: var(--black);
-	}
-
-	.btn-submit:disabled {
-		opacity: 0.7;
-		cursor: not-allowed;
-	}
-</style>

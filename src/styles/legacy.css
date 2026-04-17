@@ -1,0 +1,265 @@
+/* Legacy & Unused Styles */
+
+/* Commented out Mixins / Media Query prototypes from style.css */
+/* 
+@include respond(tablet-p) { }
+@include respond(tablet-l) { }
+@include respond(desktop) { }
+@include respond(desktop-xl) { } 
+*/
+
+/* Unused page-specific fragments */
+.vrf__h1sub {
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+  width: 90vw;
+}
+
+@media screen and (min-width: 37.5em) {
+  .vrf__h1sub {
+    width: 66.6666667%;
+  }
+}
+
+@media screen and (min-width: 56.25em) {
+  .vrf__h1sub {
+    width: 50%;
+  }
+}
+
+/* Commented out blockquote decoration */
+/* 
+.markdown-content blockquote::before {
+  content: "“";
+  position: absolute;
+  top: -0.5rem;
+  left: 0.5rem;
+  font-family: "Jacquard 24", serif;
+  font-size: 6rem;
+  color: var(--grey-mid);
+  line-height: 1;
+  opacity: 0.3;
+} 
+*/
+
+/* Any other questionable styles from the original monolithic files can be staged here. */
+
+/* Companies & Logos (Requested to be moved to legacy) */
+.companies {
+  background-color: var(--grey-midlight);
+  width: 100vw;
+  padding-block: var(--space-4xl);
+  clip-path: polygon(0 0, 100% 15%, 100% 100%, 0 85%);
+}
+
+.companies__p {
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+.companies__h2 {
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.companies__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 90vw;
+  margin: 0 auto;
+}
+
+.companies__list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: var(--space-xs);
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.logo:hover {
+  background-color: var(--grey-midlight-2);
+}
+
+.logo__img {
+  height: 3rem;
+}
+
+.logo__img--white {
+  height: 3rem;
+  display: none;
+}
+
+/* Brand specific hover behaviors */
+.arbetsformedlingen:hover {
+  background-color: #00005a;
+}
+.arbetsformedlingen:hover > .logo__img {
+  display: none;
+}
+.arbetsformedlingen:hover > .logo__img--white {
+  display: block;
+}
+
+.arbetsmiljoverket:hover {
+  background-color: #ffd94d;
+}
+
+.dramatify:hover {
+  background-color: #2f9ff1;
+}
+.dramatify:hover > .logo__img {
+  display: none;
+}
+.dramatify:hover > .logo__img--white {
+  display: block;
+}
+
+.ehalsomyndigheten:hover {
+  background-color: #6e0e50;
+}
+.ehalsomyndigheten:hover > .logo__img {
+  display: none;
+}
+.ehalsomyndigheten:hover > .logo__img--white {
+  display: block;
+}
+
+.endra:hover {
+  background-color: #000000;
+}
+.endra:hover > .logo__img {
+  display: none;
+}
+.endra:hover > .logo__img--white {
+  display: block;
+}
+
+.forsakringskassan:hover {
+  background-color: #116a3e;
+}
+.forsakringskassan:hover > .logo__img {
+  display: none;
+}
+.forsakringskassan:hover > .logo__img--white {
+  display: block;
+}
+
+.ikea:hover {
+  background-color: #ffdb00;
+}
+
+.lootlocker:hover {
+  background-color: #436ec6;
+}
+.lootlocker:hover > .logo__img {
+  display: none;
+}
+.lootlocker:hover > .logo__img--white {
+  display: block;
+}
+
+.materialexchange:hover {
+  background-color: #14141e;
+}
+.materialexchange:hover > .logo__img {
+  display: none;
+}
+.materialexchange:hover > .logo__img--white {
+  display: block;
+}
+
+.rerun:hover {
+  background-color: #212121;
+}
+.rerun:hover > .logo__img {
+  display: none;
+}
+.rerun:hover > .logo__img--white {
+  display: block;
+}
+
+.skatteverket:hover {
+  background-color: #003366;
+}
+.skatteverket:hover > .logo__img {
+  display: none;
+}
+.skatteverket:hover > .logo__img--white {
+  display: block;
+}
+
+/* Essay Styles */
+.essay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.essay__p {
+  columns: 1;
+  width: 90vw;
+}
+
+.essay__textbox {
+  width: 90vw;
+}
+
+@media screen and (min-width: 37.5em) {
+  .essay__textbox {
+    width: min(66.66667vw, 130ch);
+    margin-bottom: var(--space-3xl);
+  }
+  .essay__p {
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 56.25em) {
+  .essay__p {
+    columns: 2;
+  }
+}
+
+/* Music Player */
+.music-player {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 90vw;
+  margin-block: var(--space-xl);
+}
+
+.music-player__p {
+  margin-top: var(--space-xs);
+  color: var(--grey-mid);
+}
+
+.music-player__p .linktext {
+  color: var(--grey-mid);
+}
+
+@media screen and (min-width: 37.5em) {
+  .music-player {
+    width: 66vw;
+  }
+}
+
+@media screen and (min-width: 56.25em) {
+  .music-player {
+    width: 33vw;
+  }
+}
