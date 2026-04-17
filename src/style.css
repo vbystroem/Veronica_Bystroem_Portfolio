@@ -452,8 +452,9 @@ em {
 .card {
   height: 267px;
   width: 187px;
-  border-radius: 1.3rem;
-  box-shadow: 0rem 0.2rem 0.8rem var(--shadow);
+  border-radius: var(--card-radius);
+  background-color: var(--white);
+  box-shadow: 0rem 0.4rem 0.6rem var(--shadow);
 }
 
 .header {
@@ -596,9 +597,13 @@ main {
 .spincard__front {
   z-index: 3;
   backface-visibility: hidden;
+  background-color: var(--white);
+  border-radius: var(--card-radius);
 }
 .spincard__back {
   z-index: 2;
+  background-color: var(--white);
+  border-radius: var(--card-radius);
 }
 
 .intro {

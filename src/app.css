@@ -1,21 +1,23 @@
 :root {
-  --white: rgba(255, 255, 255);
+  --white: rgb(255, 255, 255);
   --grey-lightest: rgb(247, 247, 247);
-  --grey-light: rgba(240, 240, 240);
+  --grey-light: rgb(240, 240, 240);
   --grey-midlight: rgb(216, 216, 216);
-  --grey-midlight-2: rgba(175, 175, 175);
-  --grey-midlight-3: rgba(150, 150, 150);
-  --grey-mid: rgba(125, 125, 125);
-  --grey-middark: rgba(100, 100, 100);
-  --grey-middark-2: rgba(75, 75, 75);
+  --grey-midlight-2: rgb(175, 175, 175);
+  --grey-midlight-3: rgb(150, 150, 150);
+  --grey-mid: rgb(125, 125, 125);
+  --grey-middark: rgb(100, 100, 100);
+  --grey-middark-2: rgb(75, 75, 75);
   --grey-middark-3: rgb(50, 50, 50);
   --grey-dark: rgb(25, 25, 10);
-  --black: rgba(0, 0, 0);
-  --shadow: rgba(0, 0, 0, 0.75);
+  --black: rgb(0, 0, 0);
+  --shadow: rgba(0, 0, 0, 0.25);
 
   --margin: 0.5rem;
   --error-red: #d32f2f;
   --error-bg: #ffebee;
+
+  --card-radius: 0.5rem;
 }
 
 /* Basic Reset */
