@@ -1,0 +1,71 @@
+/* Global Keyframes & Animations */
+
+/* Transformations */
+@keyframes rotateAnimation {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+@keyframes raise {
+  from { height: 0; }
+  to { height: 85vh; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hoverExpand {
+  from { transform: translateZ(0); }
+  to { transform: translateZ(1rem); }
+}
+
+/* Animation Utilities */
+.spincard__img {
+  animation: rotateAnimation 4s linear infinite;
+}
+
+.popup:target > .popup__content {
+  animation: raise 0.3s ease;
+}
+
+.popup:target {
+  animation: fade 0.3s ease;
+}
+
+.card:hover {
+  animation: hoverExpand 0.3s ease forwards;
+}
+
+.spincard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  height: 267px;
+  width: 187px;
+  position: relative;
+  perspective: 100rem;
+  transform-style: preserve-3d;
+}
+
+.spincard__front,
+.spincard__back {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+
+.spincard__front {
+  z-index: 3;
+  backface-visibility: hidden;
+  background-color: var(--white);
+  border-radius: var(--card-radius);
+}
+
+.spincard__back {
+  z-index: 2;
+  background-color: var(--white);
+  border-radius: var(--card-radius);
+}

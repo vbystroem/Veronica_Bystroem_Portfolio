@@ -30,11 +30,6 @@
 			{/if}
 		</div>
 
-		{#if data.project.description}
-			<div class="description">
-				<p>{data.project.description}</p>
-			</div>
-		{/if}
 
 		{#if parsedContent}
 			<div class="markdown-content project-markdown">
@@ -46,60 +41,5 @@
 	</section>
 </main>
 
-<style>
-	.project-view {
-		max-width: 800px;
-		margin: 2rem auto;
-		padding: 0 2rem;
-		text-align: center;
-	}
 
-	.project-image {
-		max-width: 100%;
-		border-radius: 8px;
-		margin-bottom: 2rem;
-		box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-	}
 
-	.heading-primary {
-		margin-bottom: 2rem;
-	}
-
-	.project-details {
-		text-align: left;
-		margin-top: 2rem;
-	}
-
-	.links {
-		display: flex;
-		gap: 1rem;
-		margin-bottom: 2rem;
-		justify-content: center;
-	}
-
-	.btn {
-		display: inline-block;
-		background: var(--grey-dark);
-		color: var(--white);
-		padding: 0.75rem 1.5rem;
-		border-radius: 4px;
-		text-decoration: none;
-		font-weight: 600;
-	}
-
-	.btn:hover {
-		background: var(--grey-mid);
-	}
-
-	.description p {
-		font-size: 1.1rem;
-		line-height: 1.6;
-		color: var(--grey-dark);
-		white-space: pre-wrap;
-	}
-
-	.project-markdown {
-		margin-top: 3rem;
-		margin-bottom: 3rem;
-	}
-</style>

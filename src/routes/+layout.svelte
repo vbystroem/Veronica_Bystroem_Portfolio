@@ -3,7 +3,6 @@
   import { onMount } from "svelte";
   import { createSupabaseClient } from "$lib/supabase";
   import "../app.css";
-  import "../style.css";
 
   let { data, children } = $props();
 

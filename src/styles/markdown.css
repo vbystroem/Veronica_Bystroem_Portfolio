@@ -1,0 +1,240 @@
+/* Markdown Content Rendering Styles */
+
+.markdown-content {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Global Markdown Content Styles - For Projects and Blog posts */
+.markdown-content:not(.cv-markdown) img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-m);
+  display: block;
+  margin: var(--space-xl) auto;
+}
+
+/* CV Specific Styles within Markdown */
+.cv-markdown img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+  margin: 0;
+}
+
+.markdown-content h1 {
+  display: none; /* Hide H1 if any were missed by regex */
+}
+
+.markdown-content h2 {
+  font-family: "Funnel Display", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: 2px solid var(--grey-light);
+  color: var(--black);
+}
+
+.markdown-content h3 {
+  font-family: "Funnel Display", sans-serif;
+  font-weight: 800;
+  font-size: 1.33rem;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Scoped for icons in headers */
+.markdown-content h3 img {
+  height: 1.5rem;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: inline-block;
+  margin: 0;
+  border-radius: 0;
+}
+
+.markdown-content h3 strong {
+  font-weight: inherit;
+  color: inherit;
+}
+
+.markdown-content p,
+.markdown-content li {
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+  line-height: 1.8;
+  margin-bottom: var(--space-lg);
+  color: var(--grey-dark);
+}
+
+.markdown-content strong {
+  color: var(--black);
+}
+
+.markdown-content ul {
+  margin-bottom: var(--space-md);
+  padding-left: var(--space-md);
+}
+
+.markdown-content li {
+  margin-bottom: var(--space-xs);
+}
+
+.markdown-content hr {
+  border: 0;
+  height: 1px;
+  background: var(--grey-midlight);
+  margin: var(--space-xl) 0;
+}
+
+/* Tables */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: var(--space-lg) 0;
+  border-radius: var(--radius-m);
+}
+
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.markdown-content th {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.markdown-content td {
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* Project Tables (On Grey-Light Background) */
+.project-markdown .table-container,
+.markdown-content:not(.cv-markdown) .table-container {
+  background-color: var(--white);
+  border: 1px solid var(--grey-midlight);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.project-markdown th,
+.markdown-content:not(.cv-markdown) th {
+  background-color: var(--grey-lightest);
+  border-bottom: 2px solid var(--grey-midlight);
+  color: var(--black);
+}
+
+.project-markdown td,
+.markdown-content:not(.cv-markdown) td {
+  border-bottom: 1px solid var(--grey-light);
+}
+
+.project-markdown tr:last-child td,
+.markdown-content:not(.cv-markdown) tr:last-child td {
+  border-bottom: none;
+}
+
+/* CV Tables (Inside White Accordion) */
+.cv-markdown .table-container {
+  border: 1px solid var(--grey-midlight);
+  background-color: var(--white);
+}
+
+.cv-markdown th {
+  background-color: var(--grey-light);
+  border-bottom: 2px solid var(--grey-mid);
+  color: var(--black);
+}
+
+.cv-markdown td {
+  border-bottom: 1px solid var(--grey-midlight);
+}
+
+.cv-markdown tr:nth-child(even) td {
+  background-color: var(--grey-lightest);
+}
+
+.cv-markdown tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* Misc Elements */
+.markdown-content del {
+  color: var(--grey-mid);
+  text-decoration: line-through;
+}
+
+.markdown-content blockquote {
+  position: relative;
+  margin: var(--space-lg) 0;
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--grey-midlight);
+  border-left: 4px solid var(--grey-middark);
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  color: var(--grey-middark-2);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.markdown-content blockquote p {
+  margin-bottom: 0;
+  color: inherit;
+}
+
+.markdown-content code {
+  font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  background-color: var(--grey-lightest);
+  color: var(--error-red);
+  padding: 0.2em 0.4em;
+  border-radius: var(--radius-s);
+  font-size: 0.9em;
+  border: 1px solid var(--grey-light);
+  word-break: break-word;
+}
+
+.markdown-content pre {
+  background-color: var(--grey-dark);
+  color: var(--grey-lightest);
+  padding: var(--space-md);
+  border-radius: var(--radius-m);
+  overflow-x: auto;
+  margin: var(--space-lg) 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--black);
+}
+
+.markdown-content pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+  font-size: 0.95em;
+}
+.markdown-content a {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.markdown-content em {
+  font-style: italic;
+}
+
+.markdown-content br {
+  display: block;
+  margin: 1.2rem 0;
+  content: "";
+}

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import InlineImageUploader from '$lib/components/InlineImageUploader.svelte';
 
 	let { data, form } = $props();
 	let submitting = $state(false);
@@ -51,6 +52,7 @@
 
 		<div class="form-group">
 			<label for="content">Markdown Innehåll (Lång beskrivning)</label>
+			<InlineImageUploader />
 			<textarea id="content" name="content" rows="10">{data.project.content || ''}</textarea>
 		</div>
 
@@ -102,46 +104,5 @@
 	</form>
 </main>
 
-<style>
-	.form-container { max-width: 600px; margin: 2rem auto; padding: 0 2rem; }
-	header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-	.back-link { color: var(--grey-mid); }
-	
-	.required { color: var(--error-red); }
-	
-	.btn-submit {
-		margin-top: 1rem;
-		padding: 1rem;
-		background: var(--grey-dark);
-		color: var(--white);
-		border: none;
-		border-radius: 4px;
-		cursor: pointer;
-		font-size: 1rem;
-		transition: background 0.2s;
-	}
 
-	.btn-submit:hover:not(:disabled) {
-		background: var(--black);
-	}
 
-	.btn-submit:disabled {
-		opacity: 0.7;
-		cursor: not-allowed;
-	}
-
-	.current-image { font-size: 0.85rem; color: var(--grey-mid); margin-top: 0.25rem; }
-	
-	.danger-zone { margin-top: 3rem; padding-top: 2rem; border-top: 2px dashed #ffcdd2; }
-	.danger-zone h2 { color: #d32f2f; margin-bottom: 1rem; }
-	.danger-zone .btn-danger { background: #d32f2f; margin-top: 0; }
-	
-	.btn-danger {
-		padding: 0.75rem 1.5rem;
-		color: var(--white);
-		border: none;
-		border-radius: 4px;
-		cursor: pointer;
-		font-weight: 600;
-	}
-</style>
