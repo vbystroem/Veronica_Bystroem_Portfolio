@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	let { data } = $props();
 </script>
 
@@ -27,8 +28,24 @@
 				<a href="/admin/projects/new" class="admin-btn-primary">Lägg till nytt projekt</a>
 				
 				<ul class="item-list">
-					{#each data.projects as project}
+					{#each data.projects as project, i}
 						<li>
+							<div class="reorder-controls">
+								<form action="?/reorderProjects" method="POST" use:enhance>
+									<input type="hidden" name="projectId" value={project.id} />
+									<input type="hidden" name="direction" value="up" />
+									<button type="submit" class="btn-reorder" disabled={i === 0} title="Flytta upp">
+										↑
+									</button>
+								</form>
+								<form action="?/reorderProjects" method="POST" use:enhance>
+									<input type="hidden" name="projectId" value={project.id} />
+									<input type="hidden" name="direction" value="down" />
+									<button type="submit" class="btn-reorder" disabled={i === data.projects.length - 1} title="Flytta ner">
+										↓
+									</button>
+								</form>
+							</div>
 							<span class="item-title">{project.title}</span>
 							<a href="/admin/projects/{project.id}" class="btn-small">Redigera</a>
 						</li>

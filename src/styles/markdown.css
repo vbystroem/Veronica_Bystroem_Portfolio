@@ -4,6 +4,8 @@
   overflow-wrap: break-word;
   word-wrap: break-word;
   word-break: break-word;
+  width: min(100%, 50vw);
+  margin-inline: auto;
 }
 
 /* Global Markdown Content Styles - For Projects and Blog posts */
@@ -171,7 +173,6 @@
   border-bottom: none;
 }
 
-
 /* Misc Elements */
 .markdown-content del {
   color: var(--grey-mid);
@@ -204,6 +205,7 @@
   font-size: 0.9em;
   border: 1px solid var(--grey-light);
   word-break: break-word;
+  max-width: 80vw;
 }
 
 .markdown-content pre {
@@ -215,6 +217,7 @@
   margin: var(--space-lg) 0;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   border: 1px solid var(--black);
+  max-width: 80vw;
 }
 
 .markdown-content pre code {
@@ -231,6 +234,7 @@
 
 .markdown-content em {
   font-style: italic;
+  font-weight: unset;
 }
 
 .markdown-content br {

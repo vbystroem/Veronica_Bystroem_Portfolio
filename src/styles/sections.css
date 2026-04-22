@@ -297,8 +297,7 @@
 }
 
 .cv-markdown {
-  max-width: 1000px;
-  margin: 0 auto;
+  /* Inherits width: min(100%, 66.66vw) from .markdown-content */
 }
 
 /* CV Accordion */
@@ -363,17 +362,19 @@
 
 /* Project Details Page */
 .project-view {
-  max-width: 800px;
+  width: 100%;
   margin: 2rem auto;
   padding: 0 2rem;
   text-align: center;
 }
 
 .project-image {
-  max-width: 100%;
+  width: min(100%, 50vw);
+  margin-inline: auto;
   border-radius: var(--radius-m);
   margin-bottom: 2rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: block;
 }
 
 .project-details {

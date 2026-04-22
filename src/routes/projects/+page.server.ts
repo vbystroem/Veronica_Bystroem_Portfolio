@@ -5,7 +5,7 @@ export const load: PageServerLoad = async ({ locals: { supabase } }) => {
 	const { data: projects, error } = await supabase
 		.from('projects')
 		.select('*')
-		.order('created_at', { ascending: false });
+		.order('sort_order', { ascending: true });
 
 	if (error) {
 		console.error('Error fetching projects:', error);

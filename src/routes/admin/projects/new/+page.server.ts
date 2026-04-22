@@ -57,6 +57,15 @@ export const actions: Actions = {
 
 		const slug = slugify(title);
 
+		// Get max sort_order to place the new project at the end
+		const { data: maxOrderData } = await supabase
+			.from('projects')
+			.select('sort_order')
+			.order('sort_order', { ascending: false })
+			.limit(1);
+
+		const nextOrder = maxOrderData && maxOrderData.length > 0 ? (maxOrderData[0].sort_order || 0) + 1 : 1;
+
 		const { error } = await supabase.from('projects').insert({
 			title,
 			description,
@@ -65,6 +74,7 @@ export const actions: Actions = {
 			live_url,
 			image_url,
 			slug,
+			sort_order: nextOrder,
 			screenshots: screenshots_urls.length > 0 ? screenshots_urls : null
 		});
 
