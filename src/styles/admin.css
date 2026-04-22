@@ -213,6 +213,38 @@
   border-color: var(--grey-mid);
 }
 
+.reorder-controls {
+  display: flex;
+  gap: 0.25rem;
+  margin-right: 0.5rem;
+}
+
+.btn-reorder {
+  background: none;
+  border: 1px solid var(--grey-light);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-s);
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--grey-mid);
+  transition: all 0.2s ease;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-reorder:hover:not(:disabled) {
+  background: var(--grey-lightest);
+  color: var(--black);
+  border-color: var(--grey-mid);
+}
+
+.btn-reorder:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
 /* Admin Forms */
 .form-container {
   max-width: 800px;

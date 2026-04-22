@@ -308,7 +308,8 @@ select:user-invalid,
 }
 /* Lightbox Gallery */
 .gallery-container {
-  margin: 3rem 0;
+  width: min(100%, 50vw);
+  margin: 3rem auto;
 }
 
 .image-grid {
